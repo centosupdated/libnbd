@@ -248,6 +248,10 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
+* Mon Jul 13 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.2.2
+- Resolves: bz#1844296
+(Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
 * Wed Feb  5 2020 Richard W.M. Jones <rjones@redhat.com> - 1.2.2-1
 - New stable release 1.2.2.
 
