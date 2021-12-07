@@ -5,11 +5,11 @@
 %global patches_touch_autotools 1
 
 # The source directory.
-%global source_directory 1.8-stable
+%global source_directory 1.10-stable
 
 Name:           libnbd
-Version:        1.8.2
-Release:        3%{?dist}
+Version:        1.10.1
+Release:        1%{?dist}
 Summary:        NBD client library in userspace
 
 License:        LGPLv2+
@@ -29,18 +29,8 @@ Source3:        copy-patches.sh
 # https://gitlab.com/nbdkit/libnbd/-/commits/rhel-9.0/
 
 # Patches.
-Patch0001:     0001-qemu-storage-daemon-5.2.0-is-still-broken.patch
-Patch0002:     0002-fuse-move-check-valgrind-out-from-condition.patch
-Patch0003:     0003-m4-Remove-on-make-clean.patch
-Patch0004:     0004-One-more-VSOCK-include-fix.patch
-Patch0005:     0005-macOS-Do-not-use-version_script.patch
-Patch0006:     0006-macOS-Simple-cloexec-nonblock-fix.patch
-Patch0007:     0007-copy-Fix-progress-bar.patch
-Patch0008:     0008-copy-Avoid-potential-divide-by-zero-when-source-size.patch
-Patch0009:     0009-info-Add-map-totals-sub-mode-to-display-summary-of-m.patch
-Patch0010:     0010-info-Add-can-is-options-to-test-for-NBD-flags.patch
-Patch0011:     0011-info-Add-percentage-after-field-in-map-totals.patch
-Patch0012:     0012-info-Require-can_cache-for-info-can.sh.patch
+Patch0001:     0001-python-Fix-crash-when-passing-None-as-a-buffer.patch
+Patch0002:     0002-lib-poll.c-Retry-poll-after-EINTR.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool
@@ -334,6 +324,10 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
+* Sat Oct 30 2021 Richard W.M. Jones <rjones@redhat.com> - 1.10.1-1
+- Rebase to new stable branch version 1.10.1
+  resolves: rhbz#2011708
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.8.2-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
