@@ -8,7 +8,7 @@
 %global source_directory 1.10-stable
 
 Name:           libnbd
-Version:        1.10.1
+Version:        1.10.2
 Release:        1%{?dist}
 Summary:        NBD client library in userspace
 
@@ -29,8 +29,7 @@ Source3:        copy-patches.sh
 # https://gitlab.com/nbdkit/libnbd/-/commits/rhel-9.0/
 
 # Patches.
-Patch0001:     0001-python-Fix-crash-when-passing-None-as-a-buffer.patch
-Patch0002:     0002-lib-poll.c-Retry-poll-after-EINTR.patch
+#(nothing)
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool
@@ -324,8 +323,8 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
-* Sat Oct 30 2021 Richard W.M. Jones <rjones@redhat.com> - 1.10.1-1
-- Rebase to new stable branch version 1.10.1
+* Thu Dec 02 2021 Richard W.M. Jones <rjones@redhat.com> - 1.10.2-1
+- Rebase to new stable branch version 1.10.2
   resolves: rhbz#2011708
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.8.2-3
