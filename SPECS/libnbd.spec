@@ -8,7 +8,7 @@
 %global source_directory 1.10-stable
 
 Name:           libnbd
-Version:        1.10.2
+Version:        1.10.5
 Release:        1%{?dist}
 Summary:        NBD client library in userspace
 
@@ -29,7 +29,7 @@ Source3:        copy-patches.sh
 # https://gitlab.com/nbdkit/libnbd/-/commits/rhel-9.0/
 
 # Patches.
-#(nothing)
+Patch0001:     0001-api-Add-new-API-nbd_set_pread_initialize.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool
@@ -323,9 +323,14 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
-* Thu Dec 02 2021 Richard W.M. Jones <rjones@redhat.com> - 1.10.2-1
-- Rebase to new stable branch version 1.10.2
+* Thu Feb 10 2022 Richard W.M. Jones <rjones@redhat.com> - 1.10.5-1
+- Rebase to new stable branch version 1.10.5
   resolves: rhbz#2011708
+- Map uint32_t to OCaml int64 to avoid signedness problems
+  resolves: rhbz#2040610
+- CVE-2022-0485 nbdcopy destination image corruption
+- New upstream API to control initialization of pread buffer
+  resolves: rhbz#2046194
 
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.8.2-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
