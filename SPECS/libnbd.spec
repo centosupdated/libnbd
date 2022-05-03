@@ -2,14 +2,14 @@
 %global verify_tarball_signature 1
 
 # If there are patches which touch autotools files, set this to 1.
-%global patches_touch_autotools %{nil}
+%global patches_touch_autotools 1
 
 # The source directory.
 %global source_directory 1.6-stable
 
 Name:           libnbd
 Version:        1.6.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        NBD client library in userspace
 
 License:        LGPLv2+
@@ -26,7 +26,7 @@ Source2:       libguestfs.keyring
 Source3:        copy-patches.sh
 
 # Patches come from this upstream branch:
-# https://github.com/libguestfs/libnbd/tree/rhel-8.4
+# https://github.com/libguestfs/libnbd/tree/rhel-8.6
 
 # Patches.
 Patch0001:     0001-copy-copy-nbd-to-sparse-file.sh-Skip-test-unless-nbd.patch
@@ -34,6 +34,8 @@ Patch0002:     0002-generator-Refactor-CONNECT.START-state.patch
 Patch0003:     0003-generator-Print-a-better-error-message-if-connect-2-.patch
 Patch0004:     0004-opt_go-Tolerate-unplanned-server-death.patch
 Patch0005:     0005-security-Document-assignment-of-CVE-2021-20286.patch
+Patch0006:     0006-copy-Pass-in-dummy-variable-rather-than-errno-to-cal.patch
+Patch0007:     0007-copy-CVE-2022-0485-Fail-nbdcopy-if-NBD-read-or-write.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool
@@ -310,6 +312,10 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
+* Mon Feb  7 2022 Richard W.M. Jones <rjones@redhat.com> - 1.6.0-5.el8
+- Fix CVE-2022-0485: Fail nbdcopy if NBD read or write fails
+  resolves: rhbz#2045718
+
 * Thu Sep 2 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.6.0-4.el8
 - Resolves: bz#2000225
   (Rebase virt:rhel module:stream based on AV-8.6)
